@@ -1,26 +1,31 @@
-# InOrbit Front
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=FF0080&height=180&section=header&text=InOrbit%20Frontend%20&fontSize=42&fontColor=fff&animation=fadeIn&fontAlignY=35&desc=Goal%20Tracking%20Web%20Application&descSize=18&descAlignY=52"/>
+</div>
 
-Frontend for a weekly goal tracker built with React, Vite, and Radix UI.
+<p align="center">
+  ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite) ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwindcss)
+</p>
 
-## Tech Stack
+## Overview
 
-| Technology | Version | Purpose |
-|---|---|---|
-| **React** | 18.x | UI library |
-| **Vite** | 6.x | Build tool |
-| **Tailwind CSS** | 3.x | Styling |
-| **Radix UI** | — | Accessible primitives (Dialog, Progress, Radio Group) |
-| **TanStack Query** | 5.x | Server state management |
-| **React Hook Form** | 7.x | Form handling with Zod validation |
-| **Lucide React** | — | Icon library |
-| **TypeScript** | 5.x | Type safety |
+The frontend for **InOrbit** — a weekly goal tracking application. Built with **React**, **TypeScript**, and **TailwindCSS** for a fast, responsive user experience with modern UI patterns.
 
 ## Features
 
-- **Weekly Goal Dashboard** — View pending goals and weekly progress
-- **Goal Creation** — Add goals with desired weekly frequency
-- **Goal Completion** — Mark goals as done for the day
-- **Summary View** — Track weekly completion percentage
+- Weekly goal creation and tracking dashboard
+- Daily completion visualization
+- Progress summary with charts
+- Responsive mobile-first design
+- Real-time goal status updates
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| **React** | UI library |
+| **TypeScript** | Type safety |
+| **Vite** | Build tool |
+| **TailwindCSS** | Styling |
 
 ## Getting Started
 
@@ -31,25 +36,15 @@ npm install
 npm run dev
 ```
 
-The app runs on `http://localhost:5173`.
+## API
 
-> Requires the [InOrbit API](https://github.com/rafaumeu/inorbit-api) running on `http://localhost:3000`.
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── ui/           # Reusable UI primitives (Button, Dialog, Input, etc.)
-│   ├── create-goal.tsx
-│   ├── empty-goals.tsx
-│   ├── pending-goals.tsx
-│   └── summary.tsx
-├── http/             # API client functions
-├── App.tsx
-└── main.tsx
-```
+This frontend connects to [InOrbit API](https://github.com/rafaumeu/inorbit-api) for backend services.
 
 ## License
 
-ISC
+MIT
+
+<div align="center">
+  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=FF0080&height=100&section=footer"/>
+  <br/><sub>Built with ❤️ by <a href="https://github.com/rafaumeu">Rafael Zendron</a></sub>
+</div>
