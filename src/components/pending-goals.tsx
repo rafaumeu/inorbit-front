@@ -1,8 +1,9 @@
-import { Plus } from 'lucide-react'
-import { OutlineButton } from './ui/outline-button'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { GetPendingGoals } from '../http/get-pedding-goals'
+import { Check, Plus } from 'lucide-react'
 import { createGoalCompletion } from '../http/create-goal-completion'
+import { GetPendingGoals } from '../http/get-pedding-goals'
+import { GoalProgressRing } from './ui/goal-progress-ring'
+import { OutlineButton } from './ui/outline-button'
 
 export function PendingGoals() {
   const queryClient = useQueryClient()
@@ -18,19 +19,52 @@ export function PendingGoals() {
     queryClient.invalidateQueries({ queryKey: ['pending-goals'] })
   }
   return (
-    <div className="flex flex-wrap gap-3">
-      {data.map(goal => {
-        return (
-          <OutlineButton
-            key={goal.id}
-            disabled={goal.completionCount > goal.desiredWeeklyFrequency}
-            onClick={() => handleCompleteGoal(goal.id)}
-          >
-            <Plus className="size-4 text-zinc400" />
-            {goal.title}
-          </OutlineButton>
-        )
-      })}
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <span className="text-sm font-medium text-zinc-300">
+          Metas pendentes
+        </span>
+        <span className="text-xs text-zinc-600">
+          {
+            data.filter(g => g.completionCount >= g.desiredWeeklyFrequency)
+              .length
+          }
+          /{data.length} completas
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        {data.map(goal => {
+          const isComplete = goal.completionCount >= goal.desiredWeeklyFrequency
+          return (
+            <OutlineButton
+              key={goal.id}
+              disabled={isComplete}
+              onClick={() => handleCompleteGoal(goal.id)}
+              className={
+                isComplete ? 'border-green-800/50 bg-green-950/20' : ''
+              }
+            >
+              <GoalProgressRing
+                current={goal.completionCount}
+                total={goal.desiredWeeklyFrequency}
+                size={20}
+                className="flex-shrink-0"
+              />
+              <span className="text-sm leading-none">
+                {isComplete ? (
+                  <Check className="size-4 text-green-500" />
+                ) : (
+                  <Plus className="size-4 text-zinc-400" />
+                )}
+              </span>
+              <span className="text-sm leading-none">{goal.title}</span>
+              <span className="text-[10px] text-zinc-600 tabular-nums">
+                {goal.completionCount}/{goal.desiredWeeklyFrequency}
+              </span>
+            </OutlineButton>
+          )
+        })}
+      </div>
     </div>
   )
 }
