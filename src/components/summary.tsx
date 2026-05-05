@@ -1,15 +1,16 @@
 import { CheckCircle2, Plus } from 'lucide-react'
+import { InOrbitIcon } from './in-orbit-icon'
 import { Button } from './ui/button'
 import { DialogTrigger } from './ui/dialog'
-import { InOrbitIcon } from './in-orbit-icon'
 import { Progress, ProgressIndicator } from './ui/progress-bar'
 import { Separator } from './ui/separator'
 
-import { GetSummary } from '../http/get-summary'
 import { useQuery } from '@tanstack/react-query'
 import dayjs from 'dayjs'
 import ptBr from 'dayjs/locale/pt-br'
+import { GetSummary } from '../http/get-summary'
 import { PendingGoals } from './pending-goals'
+import { WeeklyStats } from './weekly-stats'
 
 dayjs.locale(ptBr)
 export function Summary() {
@@ -52,6 +53,8 @@ export function Summary() {
         </span>
         <span>{completedPercentage}%</span>
       </div>
+
+      <WeeklyStats />
       <Separator />
       <PendingGoals />
       <div className="flex flex-col gap-6">

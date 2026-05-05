@@ -1,8 +1,8 @@
-import { Dialog } from './components/ui/dialog'
+import { useQuery } from '@tanstack/react-query'
 import { CreateGoal } from './components/create-goal'
 import { EmptyGoals } from './components/empty-goals'
 import { Summary } from './components/summary'
-import { useQuery } from '@tanstack/react-query'
+import { Dialog } from './components/ui/dialog'
 import { GetSummary } from './http/get-summary'
 
 export function App() {

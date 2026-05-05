@@ -1,8 +1,8 @@
-import { Plus } from 'lucide-react'
-import { OutlineButton } from './ui/outline-button'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { GetPendingGoals } from '../http/get-pedding-goals'
+import { Plus } from 'lucide-react'
 import { createGoalCompletion } from '../http/create-goal-completion'
+import { GetPendingGoals } from '../http/get-pedding-goals'
+import { OutlineButton } from './ui/outline-button'
 
 export function PendingGoals() {
   const queryClient = useQueryClient()

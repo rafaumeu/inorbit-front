@@ -1,8 +1,8 @@
 import { Plus } from 'lucide-react'
+import letsStart from '../assets/lets-start.svg'
+import logo from '../assets/logo.svg'
 import { Button } from './ui/button'
 import { DialogTrigger } from './ui/dialog'
-import logo from '../assets/logo.svg'
-import letsStart from '../assets/lets-start.svg'
 
 export function EmptyGoals() {
   return (
