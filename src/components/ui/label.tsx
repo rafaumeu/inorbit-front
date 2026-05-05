@@ -3,6 +3,7 @@ import { twMerge } from 'tailwind-merge'
 
 export function Label(props: ComponentProps<'label'>) {
   return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: reusable wrapper component, association handled by consumers
     <label
       {...props}
       className={twMerge(
