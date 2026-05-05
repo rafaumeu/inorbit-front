@@ -6,7 +6,8 @@ export async function createGoal({
   title,
   desiredWeeklyFrequency,
 }: createGoalRequest) {
-  await fetch('http://localhost:3000/goals', {
+  const apiUrl = import.meta.env.VITE_API_URL
+  await fetch(`${apiUrl}/goals`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
