@@ -5,7 +5,8 @@ type PendingGoalsResponse = {
   completionCount: number
 }[]
 export async function GetPendingGoals(): Promise<PendingGoalsResponse> {
-  const response = await fetch('http://localhost:3000/pending-goals')
+  const apiUrl = import.meta.env.VITE_API_URL
+  const response = await fetch(`${apiUrl}/pending-goals`)
   const data = await response.json()
   return data.pendingGoals
 }
